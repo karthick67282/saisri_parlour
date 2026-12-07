@@ -2198,3 +2198,138 @@ select.field__control {
     display: none;
   }
 }
+
+/* 16. Typography and one continuous textured background
+   Cormorant Garamond for headings, Jost for text. Below the blush header
+   the whole site sits on a single maroon background with a fine gold
+   lattice; sections are separated by hairlines rather than colour bands.
+   ========================================================================== */
+:root {
+  --f-serif: "Cormorant Garamond", "Cormorant", Georgia, serif;
+  --f-sans: "Jost", "Segoe UI", system-ui, sans-serif;
+  --fs-display: clamp(2.5rem, 4.6vw, 3.9rem);
+  --fs-h1: clamp(2.1rem, 3.6vw, 3rem);
+  --fs-h2: clamp(1.9rem, 3vw, 2.65rem);
+  --fs-h3: 1.5rem;
+  --fs-body: 0.97rem;
+  --space-section: clamp(2.25rem, 4vw, 3.5rem);
+}
+
+body {
+  line-height: 1.65;
+  background-color: #4c0c22;
+  background-image:
+    url("../assets/images/texture.svg"),
+    radial-gradient(ellipse 80% 50% at 10% 0%, rgba(163, 32, 77, 0.5), transparent 70%),
+    radial-gradient(ellipse 60% 50% at 100% 60%, rgba(140, 22, 62, 0.35), transparent 70%),
+    linear-gradient(180deg, #5c1029 0%, #470a20 55%, #360718 100%);
+  background-attachment: fixed;
+}
+
+h1, h2, h3, .display, .h1, .h2 {
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.1;
+}
+
+.section-head {
+  margin-bottom: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.hero {
+  min-height: min(calc(100vh - var(--header-h) - 36px), 600px);
+}
+
+.page-header .h1 {
+  font-size: clamp(2.1rem, 3.4vw, 2.75rem);
+}
+
+main,
+.site-footer {
+  --c-ink: #fbeee4;
+  --c-ink-2: rgba(251, 238, 228, 0.86);
+  --c-muted: rgba(251, 238, 228, 0.68);
+  --c-line: rgba(216, 184, 120, 0.22);
+  --c-brand: #d8b878;
+  --c-brand-700: #e6cb93;
+  --c-sand: rgba(255, 255, 255, 0.04);
+  --c-surface: rgba(255, 255, 255, 0.05);
+  --c-bg: #4c0c22;
+  color: var(--c-ink-2);
+}
+
+.hero,
+.section--sand,
+.section--dark,
+.page-header,
+.cta-band,
+.site-footer {
+  background: transparent;
+}
+
+main > section + section,
+main > div > section + section,
+.site-footer {
+  border-top: 1px solid rgba(216, 184, 120, 0.16);
+}
+
+.page-header {
+  border-bottom: 1px solid rgba(216, 184, 120, 0.16);
+}
+
+.subnav {
+  background: rgba(76, 12, 34, 0.96);
+}
+
+main .media-frame::before {
+  border-color: rgba(216, 184, 120, 0.55);
+}
+
+main .btn--primary,
+main .btn--outline:hover {
+  --btn-bg: var(--c-gold-light);
+  --btn-fg: var(--c-plum);
+  --btn-bd: var(--c-gold-light);
+}
+
+main .btn--primary:hover {
+  --btn-bg: #e6cb93;
+}
+
+main .btn--light {
+  --btn-fg: var(--c-plum);
+}
+
+main .btn--light:hover {
+  --btn-bg: #f3e3d6;
+}
+
+main .filter-btn[aria-pressed="true"] {
+  color: var(--c-plum);
+}
+
+main :focus-visible {
+  outline-color: var(--c-gold-light);
+}
+
+main option,
+main optgroup {
+  color: #2b0814;
+  background: #fff;
+}
+
+@media (max-width: 960px) {
+  body {
+    background-attachment: scroll;
+  }
+}
+
+@media (min-width: 961px) {
+  .split .media--portrait {
+    aspect-ratio: 1;
+  }
+
+  .split .media--portrait img {
+    object-position: center 30%;
+  }
+}
