@@ -44,13 +44,13 @@ properties in the `:root` block.
 
 ## Images
 
-The current photos are licensed stock images (see `CREDITS.md`) used as
-placeholders. Replace them with the parlour's own work as soon as possible:
+Most photos are the parlour's own work. Facial, threading and manicure still use
+licensed stock photos (see `CREDITS.md`). To add or replace a photo:
 
 1. Upload originals to the `img/` folder.
 2. Export a web-sized copy (about 900 to 1200 px on the long side, JPEG quality ~75)
    into `assets/images/photos/`.
-3. Reference it in `scripts/build-pages.mjs` (and add its size to `PHOTO_SIZES`),
+3. Reference it in `scripts/build-pages.mjs` (and add its size and focal point to `PHOTOS`),
    then rebuild.
 
 ## Local preview

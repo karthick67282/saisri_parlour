@@ -930,6 +930,11 @@ h4 {
   aspect-ratio: auto;
 }
 
+.lookbook-preview .media:first-child img {
+  position: absolute;
+  inset: 0;
+}
+
 .lookbook-preview .media {
   aspect-ratio: 1;
 }
@@ -1131,6 +1136,10 @@ h4 {
   cursor: zoom-in;
 }
 
+.gallery__btn .media {
+  display: block;
+}
+
 .gallery__btn .media img {
   transition: transform 0.8s var(--ease);
 }
@@ -1181,9 +1190,9 @@ h4 {
 
 .lightbox__figure img {
   width: 100%;
-  max-height: 86vh;
-  aspect-ratio: 3 / 4;
-  object-fit: cover;
+  height: min(86vh, 820px);
+  object-fit: contain;
+  background: var(--c-dark);
 }
 
 .lightbox__body {
@@ -1576,7 +1585,7 @@ select.field__control {
 
   .service-block__aside .media {
     max-width: 520px;
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 4 / 3;
   }
 
   .facts {
@@ -1615,7 +1624,7 @@ select.field__control {
   }
 
   .lightbox__figure img {
-    max-height: 60vh;
+    height: 60vh;
   }
 
   .lightbox__body {
