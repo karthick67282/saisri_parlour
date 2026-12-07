@@ -38,7 +38,7 @@
     <div class="container utility-bar__inner">
       <span class="utility-bar__address">First Floor, 36/1, PMS Kollai St (above HDFC Bank ATM), Krishnapuram, Ambur</span>
       <div class="utility-bar__group">
-        <span>Open daily, 9:30 AM – 8:30 PM</span>
+        <span class="utility-bar__hours">Open daily, 9:30 AM – 8:30 PM</span>
         <a href="tel:+919345473712">+91 93454 73712</a>
       </div>
     </div>
@@ -76,6 +76,7 @@
   <main id="main">
 
     <section class="page-header">
+      <img class="page-header__pattern" src="assets/images/mandala.svg" alt="" width="400" height="400">
       <div class="container page-header__inner">
         <div>
           <nav aria-label="Breadcrumb">
@@ -85,6 +86,7 @@
             </ol>
           </nav>
           <h1 class="h1">About &amp; gallery</h1>
+          <span class="ornament" aria-hidden="true"></span>
         </div>
         <p class="lead">A women's beauty parlour in Krishnapuram, Ambur, built on personal attention and careful work.</p>
       </div>
@@ -104,7 +106,7 @@
           </div>
         </div>
         <div class="media-frame" data-reveal style="--reveal-delay: 0.1s">
-          <div class="media media--portrait"><img src="assets/images/photos/bride-gold-silk.jpg" alt="Bride in a gold Kanjeevaram silk saree, styled at the parlour" width="788" height="1400" style="object-position: center 30%" loading="lazy" decoding="async"></div>
+          <div class="media media--portrait"><img src="assets/images/photos/bride-classic.jpg" alt="Bride in a cream and red silk saree with jasmine in her hair" width="1000" height="1499" style="object-position: center 30%" loading="lazy" decoding="async"></div>
         </div>
       </div>
     </section>
@@ -146,8 +148,6 @@
           </div>
           <div class="filters" role="group" aria-label="Filter gallery" data-reveal>
             <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All</button>
-            <button class="filter-btn" type="button" data-filter="bridal" aria-pressed="false">Bridal</button>
-            <button class="filter-btn" type="button" data-filter="makeup" aria-pressed="false">Makeup</button>
             <button class="filter-btn" type="button" data-filter="hair" aria-pressed="false">Hair</button>
             <button class="filter-btn" type="button" data-filter="saree" aria-pressed="false">Saree</button>
             <button class="filter-btn" type="button" data-filter="studio" aria-pressed="false">Studio</button>
@@ -155,75 +155,21 @@
         </div>
 
         <ul class="gallery" role="list" data-gallery>
-          <li class="gallery__item" data-category="bridal" data-title="Temple jewellery bride" data-description="Maroon silk saree, layered temple jewellery and a natural, polished finish." data-reveal>
-            <button class="gallery__btn" type="button" aria-label="View Temple jewellery bride">
-              <span class="media media--tall"><img src="assets/images/photos/bride-temple-jewellery.jpg" alt="Temple jewellery bride" width="787" height="1274" style="object-position: center 22%" loading="lazy" decoding="async"></span>
-              <span class="gallery__caption">
-                <span class="gallery__title">Temple jewellery bride</span>
-                <span class="gallery__cat">Bridal</span>
-              </span>
-            </button>
-          </li>
-          <li class="gallery__item" data-category="bridal" data-title="Wedding garland look" data-description="Bridal makeup and hair finished with a rose and jasmine garland." data-reveal style="--reveal-delay: 0.08s">
-            <button class="gallery__btn" type="button" aria-label="View Wedding garland look">
-              <span class="media media--tall"><img src="assets/images/photos/bride-garland.jpg" alt="Wedding garland look" width="648" height="1048" style="object-position: center 30%" loading="lazy" decoding="async"></span>
-              <span class="gallery__caption">
-                <span class="gallery__title">Wedding garland look</span>
-                <span class="gallery__cat">Bridal</span>
-              </span>
-            </button>
-          </li>
-          <li class="gallery__item" data-category="bridal" data-title="Gold Kanjeevaram bride" data-description="Full bridal look with a gold silk saree and statement jewellery." data-reveal style="--reveal-delay: 0.16s">
-            <button class="gallery__btn" type="button" aria-label="View Gold Kanjeevaram bride">
-              <span class="media media--tall"><img src="assets/images/photos/bride-gold-silk.jpg" alt="Gold Kanjeevaram bride" width="788" height="1400" style="object-position: center 30%" loading="lazy" decoding="async"></span>
-              <span class="gallery__caption">
-                <span class="gallery__title">Gold Kanjeevaram bride</span>
-                <span class="gallery__cat">Bridal</span>
-              </span>
-            </button>
-          </li>
-          <li class="gallery__item" data-category="makeup" data-title="Bridal makeup" data-description="Bridal makeup being finished in the studio." data-reveal>
-            <button class="gallery__btn" type="button" aria-label="View Bridal makeup">
-              <span class="media media--tall"><img src="assets/images/photos/bridal-makeup.jpg" alt="Bridal makeup" width="788" height="1400" style="object-position: center 25%" loading="lazy" decoding="async"></span>
-              <span class="gallery__caption">
-                <span class="gallery__title">Bridal makeup</span>
-                <span class="gallery__cat">Makeup</span>
-              </span>
-            </button>
-          </li>
-          <li class="gallery__item" data-category="makeup" data-title="Function makeup" data-description="A bright, fresh look for a family function." data-reveal style="--reveal-delay: 0.08s">
-            <button class="gallery__btn" type="button" aria-label="View Function makeup">
-              <span class="media media--tall"><img src="assets/images/photos/function-makeup-orange.jpg" alt="Function makeup" width="1051" height="1400" style="object-position: center 30%" loading="lazy" decoding="async"></span>
-              <span class="gallery__caption">
-                <span class="gallery__title">Function makeup</span>
-                <span class="gallery__cat">Makeup</span>
-              </span>
-            </button>
-          </li>
-          <li class="gallery__item" data-category="makeup" data-title="Party makeup" data-description="Soft glam with a neat bun and gold jewellery." data-reveal style="--reveal-delay: 0.16s">
-            <button class="gallery__btn" type="button" aria-label="View Party makeup">
-              <span class="media media--tall"><img src="assets/images/photos/function-makeup-pink.jpg" alt="Party makeup" width="864" height="1152" style="object-position: center 35%" loading="lazy" decoding="async"></span>
-              <span class="gallery__caption">
-                <span class="gallery__title">Party makeup</span>
-                <span class="gallery__cat">Makeup</span>
-              </span>
-            </button>
-          </li>
           <li class="gallery__item" data-category="hair" data-title="Bridal jada with roses" data-description="Bridal jada with jasmine, roses and gold hair jewellery." data-reveal>
             <button class="gallery__btn" type="button" aria-label="View Bridal jada with roses">
-              <span class="media media--tall"><img src="assets/images/photos/bridal-jada-flowers.jpg" alt="Bridal jada with roses" width="896" height="1195" style="object-position: center 30%" loading="lazy" decoding="async"></span>
+              <span class="media media--tall"><img src="assets/images/photos/bridal-jada-flowers.jpg" alt="Bridal jada with roses" width="520" height="1195" style="object-position: center 25%" loading="lazy" decoding="async"></span>
               <span class="gallery__caption">
                 <span class="gallery__title">Bridal jada with roses</span>
-                <span class="gallery__cat">Hair</span>
+                <span class="gallery__cat">Bridal hair</span>
               </span>
             </button>
           </li>
           <li class="gallery__item" data-category="hair" data-title="Bridal jada with jasmine" data-description="Long bridal braid wrapped with fresh flowers." data-reveal style="--reveal-delay: 0.08s">
             <button class="gallery__btn" type="button" aria-label="View Bridal jada with jasmine">
-              <span class="media media--tall"><img src="assets/images/photos/bridal-jada-jasmine.jpg" alt="Bridal jada with jasmine" width="788" height="1400" style="object-position: center 40%" loading="lazy" decoding="async"></span>
+              <span class="media media--tall"><img src="assets/images/photos/bridal-jada-jasmine.jpg" alt="Bridal jada with jasmine" width="457" height="1400" style="object-position: center 30%" loading="lazy" decoding="async"></span>
               <span class="gallery__caption">
                 <span class="gallery__title">Bridal jada with jasmine</span>
-                <span class="gallery__cat">Hair</span>
+                <span class="gallery__cat">Bridal hair</span>
               </span>
             </button>
           </li>
@@ -236,11 +182,11 @@
               </span>
             </button>
           </li>
-          <li class="gallery__item" data-category="hair" data-title="Waves in progress" data-description="Styling long hair into soft waves." data-reveal>
-            <button class="gallery__btn" type="button" aria-label="View Waves in progress">
-              <span class="media media--tall"><img src="assets/images/photos/hair-waves-styling.jpg" alt="Waves in progress" width="1050" height="1400" style="object-position: center 40%" loading="lazy" decoding="async"></span>
+          <li class="gallery__item" data-category="hair" data-title="Soft waves" data-description="Long hair styled into soft, glossy waves." data-reveal>
+            <button class="gallery__btn" type="button" aria-label="View Soft waves">
+              <span class="media media--tall"><img src="assets/images/photos/hair-waves-styling.jpg" alt="Soft waves" width="792" height="1120" style="object-position: center 30%" loading="lazy" decoding="async"></span>
               <span class="gallery__caption">
-                <span class="gallery__title">Waves in progress</span>
+                <span class="gallery__title">Soft waves</span>
                 <span class="gallery__cat">Hair</span>
               </span>
             </button>

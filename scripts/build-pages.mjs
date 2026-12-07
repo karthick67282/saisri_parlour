@@ -23,23 +23,23 @@ const icon = (name, cls = 'icon') => `<svg class="${cls}" aria-hidden="true"><us
 // [width, height, object-position]. The focal point keeps faces in frame when
 // a photo is cropped to the card's aspect ratio.
 const PHOTOS = {
-  // The parlour's own work
-  'bride-garland.jpg': [648, 1048, 'center 30%'],
-  'bride-temple-jewellery.jpg': [787, 1274, 'center 22%'],
-  'bride-gold-silk.jpg': [788, 1400, 'center 30%'],
-  'bridal-makeup.jpg': [788, 1400, 'center 25%'],
-  'function-makeup-orange.jpg': [1051, 1400, 'center 30%'],
-  'function-makeup-pink.jpg': [864, 1152, 'center 35%'],
-  'bridal-jada-flowers.jpg': [896, 1195, 'center 30%'],
-  'bridal-jada-jasmine.jpg': [788, 1400, 'center 40%'],
+  // The parlour's own work. Client faces are never shown: only back views,
+  // hair, sarees and the studio.
+  'bridal-jada-flowers.jpg': [520, 1195, 'center 25%'],
+  'bridal-jada-jasmine.jpg': [457, 1400, 'center 30%'],
   'hair-soft-curls.jpg': [634, 1400, 'center 40%'],
+  'hair-waves-styling.jpg': [792, 1120, 'center 30%'],
   'hair-straightening.jpg': [1050, 1400, 'center 40%'],
-  'hair-waves-styling.jpg': [1050, 1400, 'center 40%'],
   'saree-box-folding.jpg': [960, 1280, 'center 60%'],
   'saree-pre-pleat-silk.jpg': [1129, 1280, 'center'],
   'saree-pre-pleat-soft-silk.jpg': [864, 1152, 'center'],
   'studio-stations.jpg': [1400, 1120, 'center'],
-  // Licensed stock (see CREDITS.md) for services without our own photos yet
+  // Licensed stock models (see CREDITS.md), used wherever a face is shown
+  'bride-red-saree.jpg': [1000, 1500, 'center 30%'],
+  'bride-portrait.jpg': [1000, 1500, 'center 25%'],
+  'bride-classic.jpg': [1000, 1499, 'center 30%'],
+  'bridal-eye-makeup.jpg': [1000, 1499, 'center 35%'],
+  'bridal-makeup-session.jpg': [1000, 667, 'center'],
   'facial-treatment.jpg': [900, 1125, 'center'],
   'eyebrow-threading.jpg': [900, 1125, 'center'],
   'manicure.jpg': [1200, 900, 'center'],
@@ -142,7 +142,7 @@ function header(active) {
     <div class="container utility-bar__inner">
       <span class="utility-bar__address">${ADDRESS_LINE}</span>
       <div class="utility-bar__group">
-        <span>Open daily, 9:30 AM – 8:30 PM</span>
+        <span class="utility-bar__hours">Open daily, 9:30 AM – 8:30 PM</span>
         <a href="tel:${PHONE_TEL}">${PHONE_DISPLAY}</a>
       </div>
     </div>
@@ -247,6 +247,7 @@ const page = (meta, active, main, { cta = true } = {}) =>
 
 const pageHeader = (crumb, title, lead) => `
     <section class="page-header">
+      <img class="page-header__pattern" src="assets/images/mandala.svg" alt="" width="400" height="400">
       <div class="container page-header__inner">
         <div>
           <nav aria-label="Breadcrumb">
@@ -256,6 +257,7 @@ const pageHeader = (crumb, title, lead) => `
             </ol>
           </nav>
           <h1 class="h1">${title}</h1>
+          <span class="ornament" aria-hidden="true"></span>
         </div>
         <p class="lead">${lead}</p>
       </div>
@@ -266,8 +268,8 @@ const pageHeader = (crumb, title, lead) => `
 
 const SERVICES = [
   {
-    id: 'makeup', nav: 'Makeup', title: 'Makeup', image: 'bridal-makeup.jpg',
-    alt: 'Bridal makeup being applied at Sai Sri Beauty Parlour',
+    id: 'makeup', nav: 'Makeup', title: 'Makeup', image: 'bridal-makeup-session.jpg',
+    alt: 'Bride having her makeup done while wearing traditional jewellery',
     intro: 'Camera-ready makeup for weddings, receptions and celebrations, using long-wear HD products suited to South Indian skin tones.',
     cta: 'Enquire about makeup',
     items: [
@@ -326,23 +328,17 @@ const SERVICES = [
 ];
 
 const HOME_CARDS = [
-  ['makeup', 'Makeup', 'bridal-makeup.jpg', 'Bridal makeup being applied', 'Bridal, reception, engagement and party makeup with long-wear HD products, matched to your skin tone and outfit.'],
+  ['makeup', 'Makeup', 'bridal-eye-makeup.jpg', 'Makeup artist applying eye makeup to a bride', 'Bridal, reception, engagement and party makeup with long-wear HD products, matched to your skin tone and outfit.'],
   ['facials', 'Facials &amp; Skin Care', 'facial-treatment.jpg', 'Woman receiving a facial treatment', 'Fruit, pearl, gold and brightening facials and quick clean-ups, chosen for your skin type.'],
   ['grooming', 'Grooming', 'eyebrow-threading.jpg', 'Eyebrow threading', 'Eyebrow and face threading, waxing, manicure and pedicure. Gentle, neat and hygienic.'],
   ['hair', 'Hair &amp; Saree Draping', 'bridal-jada-flowers.jpg', 'Bridal jada decorated with jasmine and roses', 'Haircuts, hair spa, bridal jada with fresh jasmine and neat silk saree draping.'],
 ];
 
 const GALLERY = [
-  ['bridal', 'Bridal', 'bride-temple-jewellery.jpg', 'Temple jewellery bride', 'Maroon silk saree, layered temple jewellery and a natural, polished finish.'],
-  ['bridal', 'Bridal', 'bride-garland.jpg', 'Wedding garland look', 'Bridal makeup and hair finished with a rose and jasmine garland.'],
-  ['bridal', 'Bridal', 'bride-gold-silk.jpg', 'Gold Kanjeevaram bride', 'Full bridal look with a gold silk saree and statement jewellery.'],
-  ['makeup', 'Makeup', 'bridal-makeup.jpg', 'Bridal makeup', 'Bridal makeup being finished in the studio.'],
-  ['makeup', 'Makeup', 'function-makeup-orange.jpg', 'Function makeup', 'A bright, fresh look for a family function.'],
-  ['makeup', 'Makeup', 'function-makeup-pink.jpg', 'Party makeup', 'Soft glam with a neat bun and gold jewellery.'],
-  ['hair', 'Hair', 'bridal-jada-flowers.jpg', 'Bridal jada with roses', 'Bridal jada with jasmine, roses and gold hair jewellery.'],
-  ['hair', 'Hair', 'bridal-jada-jasmine.jpg', 'Bridal jada with jasmine', 'Long bridal braid wrapped with fresh flowers.'],
+  ['hair', 'Bridal hair', 'bridal-jada-flowers.jpg', 'Bridal jada with roses', 'Bridal jada with jasmine, roses and gold hair jewellery.'],
+  ['hair', 'Bridal hair', 'bridal-jada-jasmine.jpg', 'Bridal jada with jasmine', 'Long bridal braid wrapped with fresh flowers.'],
   ['hair', 'Hair', 'hair-soft-curls.jpg', 'Soft curls', 'Loose curls for a party or reception.'],
-  ['hair', 'Hair', 'hair-waves-styling.jpg', 'Waves in progress', 'Styling long hair into soft waves.'],
+  ['hair', 'Hair', 'hair-waves-styling.jpg', 'Soft waves', 'Long hair styled into soft, glossy waves.'],
   ['hair', 'Hair', 'hair-straightening.jpg', 'Straightening', 'Sleek, glossy straightened hair.'],
   ['saree', 'Saree', 'saree-box-folding.jpg', 'Box-folded saree', 'Silk saree pre-pleated and box-folded, ready to wear.'],
   ['saree', 'Saree', 'saree-pre-pleat-silk.jpg', 'Pre-pleated Kanjeevaram', 'Neat, even pleats on a purple silk saree.'],
@@ -361,19 +357,31 @@ const home = page(
   'index.html',
   `
     <section class="hero">
+      <img class="hero__pattern" src="assets/images/mandala.svg" alt="" width="400" height="400">
       <div class="container hero__grid">
         <div>
           <span class="label" data-reveal>Beauty parlour for women · Ambur</span>
           <h1 class="display hero__title"${reveal(0.05)}>Look and feel your best, for every occasion.</h1>
-          <p class="lead hero__lead"${reveal(0.1)}>Sai Sri is a women's beauty parlour in Krishnapuram, Ambur. We offer bridal and party makeup, facials, grooming, hair care and saree draping in a calm, hygienic studio.</p>
+          <span class="ornament" aria-hidden="true"${reveal(0.08)}></span>
+          <p class="lead hero__lead"${reveal(0.1)}>Bridal and party makeup, facials, grooming, hair care and saree draping, in a calm, hygienic studio in Krishnapuram, Ambur.</p>
           <div class="btn-group"${reveal(0.15)}>
-            <a class="btn btn--primary" href="${wa()}" ${ext}>${icon('whatsapp')}Book on WhatsApp</a>
-            <a class="btn btn--outline" href="services.html">View services</a>
+            <a class="btn btn--gold" href="${wa()}" ${ext}>${icon('whatsapp')}Book on WhatsApp</a>
+            <a class="btn btn--outline-light" href="services.html">View services</a>
           </div>
+          <ul class="hero__meta" role="list"${reveal(0.2)}>
+            <li><strong>5.0</strong> Google rating</li>
+            <li><strong>7 days</strong> 9:30 AM – 8:30 PM</li>
+            <li><strong>Bridal</strong> bookings open</li>
+          </ul>
         </div>
-        <div class="hero__media media-frame media-frame--arch"${reveal(0.1)}>
-          <div class="media media--tall media--arch">
-            ${img('bride-garland.jpg', 'Bride styled at Sai Sri Beauty Parlour, wearing a silk saree, temple jewellery and a rose and jasmine garland', 'fetchpriority="high"')}
+        <div class="hero__media"${reveal(0.1)}>
+          <div class="media-frame media-frame--arch">
+            <div class="media media--tall media--arch">
+              ${img('bride-red-saree.jpg', 'South Indian bride in a red silk saree with gold temple jewellery and jasmine in her hair', 'fetchpriority="high"')}
+            </div>
+          </div>
+          <div class="hero__inset media">
+            ${img('bridal-jada-flowers.jpg', 'Bridal jada with jasmine and roses, styled at the parlour')}
           </div>
         </div>
       </div>
@@ -450,15 +458,17 @@ ${HOME_CARDS.map(([id, title, image, alt, text], i) => `          <article class
     </section>
 
     <section class="section section--dark" aria-labelledby="bridal-title">
-      <div class="container">
-        <div class="section-head">
-          <div class="section-head__title" data-reveal>
-            <span class="label">For brides</span>
-            <h2 class="h2" id="bridal-title">Your bridal look, planned step by step</h2>
-          </div>
-          <a class="btn btn--outline-light" href="${wa('Hello Sai Sri Beauty Parlour, I would like to check availability for bridal makeup.')}" ${ext} data-reveal>Check bridal dates</a>
+      <div class="container bridal">
+        <div class="bridal__media media-frame"${reveal()}>
+          <div class="media media--tall">${img('bride-portrait.jpg', 'South Indian bride in a silk saree with gold temple jewellery')}</div>
         </div>
-        <ol class="grid grid--4 steps" role="list">
+        <div>
+        <div class="section-head__title" data-reveal>
+          <span class="label">For brides</span>
+          <h2 class="h2" id="bridal-title">Your bridal look, planned step by step</h2>
+          <span class="ornament" aria-hidden="true"></span>
+        </div>
+        <ol class="grid grid--2 steps" role="list">
           <li class="step"${reveal()}>
             <span class="step__num">01</span>
             <h3>Enquire</h3>
@@ -480,6 +490,8 @@ ${HOME_CARDS.map(([id, title, image, alt, text], i) => `          <article class
             <p>A refreshed or completely new look for the evening, built to last through the photographs.</p>
           </li>
         </ol>
+        <a class="btn btn--gold" style="margin-top: 2.5rem;" href="${wa('Hello Sai Sri Beauty Parlour, I would like to check availability for bridal makeup.')}" ${ext} data-reveal>Check bridal dates</a>
+        </div>
       </div>
     </section>
 
@@ -493,11 +505,11 @@ ${HOME_CARDS.map(([id, title, image, alt, text], i) => `          <article class
           <a class="link-more" href="gallery.html" data-reveal>View gallery ${icon('arrow')}</a>
         </div>
         <div class="lookbook-preview">
-          <div class="media"${reveal()}>${img('bride-temple-jewellery.jpg', 'Bride in a maroon silk saree with layered temple jewellery')}</div>
+          <div class="media"${reveal()}>${img('bridal-jada-jasmine.jpg', 'Bridal jada wrapped with jasmine and roses, styled at the parlour')}</div>
           <div class="media"${reveal(0.06)}>${img('bridal-jada-flowers.jpg', 'Bridal jada decorated with jasmine and roses')}</div>
           <div class="media"${reveal(0.12)}>${img('saree-box-folding.jpg', 'Box-folded silk saree')}</div>
           <div class="media"${reveal(0.18)}>${img('hair-soft-curls.jpg', 'Soft curls')}</div>
-          <div class="media"${reveal(0.24)}>${img('bride-gold-silk.jpg', 'Bride in a gold Kanjeevaram silk saree')}</div>
+          <div class="media"${reveal(0.24)}>${img('saree-pre-pleat-silk.jpg', 'Pre-pleated Kanjeevaram silk saree')}</div>
         </div>
       </div>
     </section>
@@ -568,7 +580,7 @@ const gallery = page(
           </div>
         </div>
         <div class="media-frame"${reveal(0.1)}>
-          <div class="media media--portrait">${img('bride-gold-silk.jpg', 'Bride in a gold Kanjeevaram silk saree, styled at the parlour')}</div>
+          <div class="media media--portrait">${img('bride-classic.jpg', 'Bride in a cream and red silk saree with jasmine in her hair')}</div>
         </div>
       </div>
     </section>
@@ -610,8 +622,6 @@ const gallery = page(
           </div>
           <div class="filters" role="group" aria-label="Filter gallery" data-reveal>
             <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All</button>
-            <button class="filter-btn" type="button" data-filter="bridal" aria-pressed="false">Bridal</button>
-            <button class="filter-btn" type="button" data-filter="makeup" aria-pressed="false">Makeup</button>
             <button class="filter-btn" type="button" data-filter="hair" aria-pressed="false">Hair</button>
             <button class="filter-btn" type="button" data-filter="saree" aria-pressed="false">Saree</button>
             <button class="filter-btn" type="button" data-filter="studio" aria-pressed="false">Studio</button>
