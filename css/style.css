@@ -2149,3 +2149,52 @@ select.field__control {
     max-width: 400px;
   }
 }
+
+/* Compact page banner: one slim band so content starts near the top */
+.page-header {
+  padding-block: clamp(1.25rem, 2.4vw, 1.9rem);
+}
+
+.page-header__inner {
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 0.75rem 3rem;
+}
+
+.page-header .h1 {
+  font-size: clamp(1.75rem, 3vw, 2.4rem);
+  line-height: 1.15;
+}
+
+.page-header .breadcrumb {
+  margin-bottom: 0.35rem;
+  font-size: 0.75rem;
+}
+
+.page-header .ornament {
+  display: none;
+}
+
+.page-header .lead {
+  max-width: 34rem;
+  margin-left: auto;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.page-header__pattern {
+  width: 360px;
+  right: -60px;
+}
+
+@media (max-width: 960px) {
+  .page-header .lead {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .page-header .lead {
+    display: none;
+  }
+}
