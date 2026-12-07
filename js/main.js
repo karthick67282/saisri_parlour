@@ -87,7 +87,7 @@
 
     var slides = slider.querySelectorAll('.slider__slide');
     var dots = slider.querySelectorAll('[data-slider-dot]');
-    var INTERVAL = 5500;
+    var INTERVAL = 3500;
     var current = 0;
     var timer = null;
 

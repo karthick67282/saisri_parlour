@@ -930,7 +930,7 @@ h4 {
   inset: 0;
   margin: 0;
   opacity: 0;
-  transition: opacity 1.2s var(--ease);
+  transition: opacity 0.8s var(--ease);
 }
 
 .slider__slide.is-active {
@@ -942,7 +942,7 @@ h4 {
   height: 100%;
   object-fit: cover;
   transform: scale(1.06);
-  transition: transform 7s linear;
+  transition: transform 4.5s linear;
 }
 
 .slider__slide.is-active img {
