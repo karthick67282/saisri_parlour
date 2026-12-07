@@ -34,12 +34,14 @@ const PHOTOS = {
   'saree-pre-pleat-silk.jpg': [1129, 1280, 'center'],
   'saree-pre-pleat-soft-silk.jpg': [864, 1152, 'center'],
   'studio-stations.jpg': [1400, 1120, 'center'],
+  'studio-buddha-wall.jpg': [840, 1086, 'center 40%'],
+  'studio-shrine.jpg': [1400, 1051, 'center'],
   // Licensed stock models (see CREDITS.md), used wherever a face is shown
   'bride-red-saree.jpg': [1000, 1500, 'center 30%'],
   'bride-portrait.jpg': [1000, 1500, 'center 25%'],
   'bride-classic.jpg': [1000, 1499, 'center 30%'],
   'bridal-eye-makeup.jpg': [1000, 1499, 'center 35%'],
-  'bridal-makeup-session.jpg': [1000, 667, 'center'],
+  'makeup-artist.jpg': [1000, 1500, 'center 25%'],
   'facial-treatment.jpg': [900, 1125, 'center'],
   'eyebrow-threading.jpg': [900, 1125, 'center'],
   'manicure.jpg': [1200, 900, 'center'],
@@ -268,8 +270,8 @@ const pageHeader = (crumb, title, lead) => `
 
 const SERVICES = [
   {
-    id: 'makeup', nav: 'Makeup', title: 'Makeup', image: 'bridal-makeup-session.jpg',
-    alt: 'Bride having her makeup done while wearing traditional jewellery',
+    id: 'makeup', nav: 'Makeup', title: 'Makeup', image: 'makeup-artist.jpg',
+    alt: 'Makeup artist applying blush',
     intro: 'Camera-ready makeup for weddings, receptions and celebrations, using long-wear HD products suited to South Indian skin tones.',
     cta: 'Enquire about makeup',
     items: [
@@ -334,6 +336,15 @@ const HOME_CARDS = [
   ['hair', 'Hair &amp; Saree Draping', 'bridal-jada-flowers.jpg', 'Bridal jada decorated with jasmine and roses', 'Haircuts, hair spa, bridal jada with fresh jasmine and neat silk saree draping.'],
 ];
 
+const HERO_SLIDES = [
+  ['studio-stations.jpg', 'Styling stations with lit mirrors at Sai Sri Beauty Parlour', 'Our studio · Krishnapuram, Ambur'],
+  ['bride-red-saree.jpg', 'South Indian bride in a red silk saree with gold temple jewellery', 'Bridal makeup &amp; styling'],
+  ['studio-buddha-wall.jpg', 'Green wall with a Buddha carving above the hair-wash station', 'Hair-wash &amp; spa corner'],
+  ['bridal-jada-flowers.jpg', 'Bridal jada with jasmine and roses, styled at the parlour', 'Bridal jada with fresh flowers'],
+  ['saree-pre-pleat-silk.jpg', 'Pre-pleated Kanjeevaram silk saree', 'Saree pre-pleating &amp; box folding'],
+  ['studio-shrine.jpg', 'Shrine with lamps and flowers at the parlour', 'A calm, welcoming space'],
+];
+
 const GALLERY = [
   ['hair', 'Bridal hair', 'bridal-jada-flowers.jpg', 'Bridal jada with roses', 'Bridal jada with jasmine, roses and gold hair jewellery.'],
   ['hair', 'Bridal hair', 'bridal-jada-jasmine.jpg', 'Bridal jada with jasmine', 'Long bridal braid wrapped with fresh flowers.'],
@@ -343,7 +354,9 @@ const GALLERY = [
   ['saree', 'Saree', 'saree-box-folding.jpg', 'Box-folded saree', 'Silk saree pre-pleated and box-folded, ready to wear.'],
   ['saree', 'Saree', 'saree-pre-pleat-silk.jpg', 'Pre-pleated Kanjeevaram', 'Neat, even pleats on a purple silk saree.'],
   ['saree', 'Saree', 'saree-pre-pleat-soft-silk.jpg', 'Pre-pleated soft silk', 'Lavender soft silk pleated and folded for travel.'],
-  ['studio', 'Studio', 'studio-stations.jpg', 'Our studio', 'Styling stations on the first floor at PMS Kollai St, Krishnapuram.'],
+  ['studio', 'Studio', 'studio-stations.jpg', 'Styling stations', 'Lit mirrors and styling chairs on the first floor at PMS Kollai St, Krishnapuram.'],
+  ['studio', 'Studio', 'studio-buddha-wall.jpg', 'Hair-wash corner', 'Green wall and hair-wash station.'],
+  ['studio', 'Studio', 'studio-shrine.jpg', 'Our shrine', 'Lamps and flowers at the heart of the studio.'],
 ];
 
 /* ---------------------------------------------------------------- pages */
@@ -357,32 +370,36 @@ const home = page(
   'index.html',
   `
     <section class="hero">
-      <img class="hero__pattern" src="assets/images/mandala.svg" alt="" width="400" height="400">
-      <div class="container hero__grid">
-        <div>
-          <span class="label" data-reveal>Beauty parlour for women · Ambur</span>
-          <h1 class="display hero__title"${reveal(0.05)}>Look and feel your best, for every occasion.</h1>
-          <span class="ornament" aria-hidden="true"${reveal(0.08)}></span>
-          <p class="lead hero__lead"${reveal(0.1)}>Bridal and party makeup, facials, grooming, hair care and saree draping, in a calm, hygienic studio in Krishnapuram, Ambur.</p>
-          <div class="btn-group"${reveal(0.15)}>
+      <div class="hero__panel">
+        <img class="hero__pattern" src="assets/images/mandala.svg" alt="" width="400" height="400">
+        <div class="hero__content">
+          <span class="label">Beauty parlour for women · Ambur</span>
+          <h1 class="display hero__title">Look and feel your best, for every occasion.</h1>
+          <span class="ornament" aria-hidden="true"></span>
+          <p class="hero__lead">Bridal and party makeup, facials, grooming, hair care and saree draping, in our studio in Krishnapuram, Ambur.</p>
+          <div class="btn-group">
             <a class="btn btn--gold" href="${wa()}" ${ext}>${icon('whatsapp')}Book on WhatsApp</a>
             <a class="btn btn--outline-light" href="services.html">View services</a>
           </div>
-          <ul class="hero__meta" role="list"${reveal(0.2)}>
+          <ul class="hero__meta" role="list">
             <li><strong>5.0</strong> Google rating</li>
             <li><strong>7 days</strong> 9:30 AM – 8:30 PM</li>
             <li><strong>Bridal</strong> bookings open</li>
           </ul>
         </div>
-        <div class="hero__media"${reveal(0.1)}>
-          <div class="media-frame media-frame--arch">
-            <div class="media media--tall media--arch">
-              ${img('bride-red-saree.jpg', 'South Indian bride in a red silk saree with gold temple jewellery and jasmine in her hair', 'fetchpriority="high"')}
-            </div>
+      </div>
+
+      <div class="slider" data-slider aria-roledescription="carousel" aria-label="Photos of the parlour">
+${HERO_SLIDES.map(([file, alt, caption], i) => `        <figure class="slider__slide${i === 0 ? ' is-active' : ''}" aria-roledescription="slide" aria-label="${i + 1} of ${HERO_SLIDES.length}"${i === 0 ? '' : ' aria-hidden="true"'}>
+          ${img(file, alt, i === 0 ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"')}
+          <figcaption class="slider__caption">${caption}</figcaption>
+        </figure>`).join('\n')}
+        <div class="slider__controls">
+          <button class="slider__arrow" type="button" data-slider-prev aria-label="Previous photo">${icon('prev')}</button>
+          <div class="slider__dots">
+${HERO_SLIDES.map((_, i) => `            <button class="slider__dot" type="button" data-slider-dot="${i}" aria-label="Show photo ${i + 1}"${i === 0 ? ' aria-current="true"' : ''}></button>`).join('\n')}
           </div>
-          <div class="hero__inset media">
-            ${img('bridal-jada-flowers.jpg', 'Bridal jada with jasmine and roses, styled at the parlour')}
-          </div>
+          <button class="slider__arrow" type="button" data-slider-next aria-label="Next photo">${icon('next')}</button>
         </div>
       </div>
     </section>
@@ -436,7 +453,7 @@ ${HOME_CARDS.map(([id, title, image, alt, text], i) => `          <article class
     <section class="section section--sand" aria-labelledby="studio-title">
       <div class="container split">
         <div class="media-frame"${reveal()}>
-          <div class="media media--portrait">${img('studio-stations.jpg', 'Styling stations with lit mirrors at Sai Sri Beauty Parlour')}</div>
+          <div class="media media--portrait">${img('studio-buddha-wall.jpg', 'Green wall with a Buddha carving above the hair-wash station at the parlour')}</div>
         </div>
         <div${reveal(0.1)}>
           <span class="label">The parlour</span>

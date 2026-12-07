@@ -80,6 +80,93 @@
     items.forEach(function (el) { observer.observe(el); });
   }
 
+  /* Hero slideshow ------------------------------------------------------ */
+  function initSlider() {
+    var slider = document.querySelector('[data-slider]');
+    if (!slider) return;
+
+    var slides = slider.querySelectorAll('.slider__slide');
+    var dots = slider.querySelectorAll('[data-slider-dot]');
+    var INTERVAL = 5500;
+    var current = 0;
+    var timer = null;
+
+    var show = function (index) {
+      current = (index + slides.length) % slides.length;
+      slides.forEach(function (slide, i) {
+        var active = i === current;
+        slide.classList.toggle('is-active', active);
+        slide.setAttribute('aria-hidden', String(!active));
+        if (active) {
+          var image = slide.querySelector('img');
+          if (image.loading === 'lazy') image.loading = 'eager';
+        }
+      });
+      dots.forEach(function (dot, i) {
+        if (i === current) dot.setAttribute('aria-current', 'true');
+        else dot.removeAttribute('aria-current');
+      });
+      // Warm up the next image so the crossfade never shows a blank frame.
+      var next = slides[(current + 1) % slides.length].querySelector('img');
+      if (next.loading === 'lazy') next.loading = 'eager';
+    };
+
+    var stop = function () {
+      clearInterval(timer);
+      timer = null;
+    };
+
+    var start = function () {
+      if (prefersReducedMotion || timer) return;
+      timer = setInterval(function () { show(current + 1); }, INTERVAL);
+    };
+
+    var restart = function () {
+      stop();
+      start();
+    };
+
+    slider.querySelector('[data-slider-prev]').addEventListener('click', function () { show(current - 1); restart(); });
+    slider.querySelector('[data-slider-next]').addEventListener('click', function () { show(current + 1); restart(); });
+    dots.forEach(function (dot) {
+      dot.addEventListener('click', function () {
+        show(parseInt(dot.getAttribute('data-slider-dot'), 10));
+        restart();
+      });
+    });
+
+    slider.addEventListener('mouseenter', stop);
+    slider.addEventListener('mouseleave', start);
+    slider.addEventListener('focusin', stop);
+    slider.addEventListener('focusout', start);
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) stop();
+      else start();
+    });
+
+    slider.addEventListener('keydown', function (event) {
+      if (event.key === 'ArrowLeft') { show(current - 1); }
+      if (event.key === 'ArrowRight') { show(current + 1); }
+    });
+
+    var touchX = null;
+    slider.addEventListener('touchstart', function (event) {
+      touchX = event.touches[0].clientX;
+    }, { passive: true });
+    slider.addEventListener('touchend', function (event) {
+      if (touchX === null) return;
+      var delta = event.changedTouches[0].clientX - touchX;
+      if (Math.abs(delta) > 40) {
+        show(current + (delta < 0 ? 1 : -1));
+        restart();
+      }
+      touchX = null;
+    }, { passive: true });
+
+    show(0);
+    start();
+  }
+
   /* Services page: highlight the category currently in view ------------ */
   function initSubnav() {
     var links = document.querySelectorAll('.subnav__link');
@@ -314,6 +401,7 @@
     initHeader();
     initNav();
     initReveal();
+    initSlider();
     initSubnav();
     initGallery();
     initOpeningStatus();

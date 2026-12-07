@@ -21,7 +21,7 @@ without attribution. Credits are listed for reference.
 | bride-portrait.jpg        | anandu mohan mr        | https://www.pexels.com/photo/south-indian-bride-in-traditional-saree-with-jewelry-31428829/ |
 | bride-classic.jpg         | Sabesh Photography LTD | https://unsplash.com/photos/a-woman-in-a-white-and-red-sari-j7Ljsqhnwag |
 | bridal-eye-makeup.jpg     | Fahad Puthawala        | https://www.pexels.com/photo/bridal-makeup-application-close-up-34025162/ |
-| bridal-makeup-session.jpg | apertur 2.8            | https://www.pexels.com/photo/elegant-bridal-makeup-session-with-traditional-jewelry-29516468/ |
+| makeup-artist.jpg         | Alexander Mass         | https://unsplash.com/photos/a-makeup-artist-applies-blush-to-a-womans-face-tKUG1Ckuryw |
 | facial-treatment.jpg      | kimia kazemi           | https://unsplash.com/photos/a-woman-getting-a-facial-mask-on-her-face-u93nTfWqR9w |
 | eyebrow-threading.jpg     | Rosalie Gdy            | https://unsplash.com/photos/woman-receiving-eyebrow-threading-treatment-cEKD2nZu4f0 |
 | manicure.jpg              | Giorgio Trovato        | https://unsplash.com/photos/a-woman-getting-her-nails-done-at-a-nail-salon-gb6gtiTZKB8 |
