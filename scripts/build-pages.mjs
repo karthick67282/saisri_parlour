@@ -35,7 +35,6 @@ const PHOTOS = {
   'saree-pre-pleat-soft-silk.jpg': [864, 1152, 'center'],
   'studio-stations.jpg': [1400, 1120, 'center'],
   'studio-buddha-wall.jpg': [840, 1086, 'center 40%'],
-  'studio-shrine.jpg': [1400, 1051, 'center'],
   // Licensed stock models (see CREDITS.md), used wherever a face is shown
   'bride-red-saree.jpg': [1000, 1500, 'center 30%'],
   'bride-portrait.jpg': [1000, 1500, 'center 25%'],
@@ -342,7 +341,6 @@ const HERO_SLIDES = [
   ['studio-buddha-wall.jpg', 'Green wall with a Buddha carving above the hair-wash station', 'Hair-wash &amp; spa corner'],
   ['bridal-jada-flowers.jpg', 'Bridal jada with jasmine and roses, styled at the parlour', 'Bridal jada with fresh flowers'],
   ['saree-pre-pleat-silk.jpg', 'Pre-pleated Kanjeevaram silk saree', 'Saree pre-pleating &amp; box folding'],
-  ['studio-shrine.jpg', 'Shrine with lamps and flowers at the parlour', 'A calm, welcoming space'],
 ];
 
 const GALLERY = [
@@ -356,7 +354,6 @@ const GALLERY = [
   ['saree', 'Saree', 'saree-pre-pleat-soft-silk.jpg', 'Pre-pleated soft silk', 'Lavender soft silk pleated and folded for travel.'],
   ['studio', 'Studio', 'studio-stations.jpg', 'Styling stations', 'Lit mirrors and styling chairs on the first floor at PMS Kollai St, Krishnapuram.'],
   ['studio', 'Studio', 'studio-buddha-wall.jpg', 'Hair-wash corner', 'Green wall and hair-wash station.'],
-  ['studio', 'Studio', 'studio-shrine.jpg', 'Our shrine', 'Lamps and flowers at the heart of the studio.'],
 ];
 
 /* ---------------------------------------------------------------- pages */
