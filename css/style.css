@@ -20,13 +20,13 @@
 /* 1. Tokens
    ========================================================================== */
 :root {
-  --c-bg: #faf7f2;
-  --c-surface: #ffffff;
-  --c-sand: #f2ece3;
+  --c-bg: #f7ebe6;
+  --c-surface: #fffaf7;
+  --c-sand: #efd9d1;
   --c-ink: #1e1a1c;
   --c-ink-2: #3d3539;
   --c-muted: #645a5f;
-  --c-line: #e3dace;
+  --c-line: #e4cbc2;
   --c-line-dark: rgba(255, 255, 255, 0.14);
   --c-brand: #8a1538;
   --c-brand-700: #6c0f2b;
@@ -48,7 +48,7 @@
   --fs-small: 0.875rem;
   --fs-label: 0.75rem;
 
-  --space-section: clamp(3.5rem, 6.5vw, 5.5rem);
+  --space-section: clamp(2.75rem, 5vw, 4.25rem);
   --container: 1200px;
   --gutter: clamp(1.25rem, 4vw, 2.5rem);
   --header-h: 84px;
@@ -464,7 +464,7 @@ h4 {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(250, 247, 242, 0.96);
+  background: rgba(247, 235, 230, 0.96);
   border-bottom: 1px solid transparent;
   transition: border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
 }
@@ -2051,5 +2051,101 @@ select.field__control {
 
   .brand__sub {
     letter-spacing: 0.06em;
+  }
+}
+
+/* 15. Compact layout
+   Keeps pages short: two-column service menus, a denser gallery and
+   landscape feature images on small screens.
+   ========================================================================== */
+.service-block {
+  padding-block: calc(var(--space-section) * 0.7);
+}
+
+.service-block__aside {
+  top: calc(var(--header-h) + 4.5rem);
+}
+
+.menu-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 2.5rem;
+}
+
+.menu-item {
+  grid-template-columns: 1fr;
+}
+
+.menu-item__action {
+  grid-column: auto;
+  grid-row: auto;
+  justify-self: start;
+  margin-top: 0.25rem;
+}
+
+.section-head--filters {
+  justify-content: flex-start;
+  margin-bottom: 1.75rem;
+}
+
+.gallery {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+@media (max-width: 1100px) {
+  .gallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 960px) {
+  .gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .split .media--portrait,
+  .bridal .media--tall {
+    aspect-ratio: 4 / 3;
+  }
+
+  .split .media--portrait img,
+  .bridal .media--tall img {
+    object-position: center 25%;
+  }
+
+  .bridal__media {
+    max-width: 560px;
+  }
+}
+
+@media (max-width: 640px) {
+  .menu-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 961px) {
+  .service-block__aside .media {
+    aspect-ratio: 3 / 2;
+    margin-bottom: 1rem;
+  }
+
+  .service-block__aside h2 {
+    font-size: clamp(1.75rem, 2.6vw, 2.25rem);
+    margin-bottom: 0.6rem;
+  }
+
+  .service-block__aside p {
+    margin-bottom: 1.25rem;
+  }
+
+  .split > .media-frame {
+    width: 100%;
+    max-width: 440px;
+    justify-self: center;
+  }
+
+  .bridal__media {
+    max-width: 400px;
   }
 }

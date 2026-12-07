@@ -12,7 +12,8 @@ It can be hosted on GitHub Pages, Netlify or any static host as-is.
 | --------------- | -------------------------------------------------------------- |
 | `index.html`    | Home: hero, services overview, parlour details, bridal process |
 | `services.html` | Full service menu by category, each with a WhatsApp booking link |
-| `gallery.html`  | About the parlour, values and a filterable gallery with lightbox |
+| `about.html`    | About the parlour and how we work |
+| `gallery.html`  | Filterable photo gallery with lightbox |
 | `contact.html`  | Address, live open/closed status, map and WhatsApp booking form |
 | `404.html`      | Not-found page (GitHub Pages and Netlify serve it automatically) |
 
@@ -44,14 +45,24 @@ properties in the `:root` block.
 
 ## Images
 
-Most photos are the parlour's own work. Facial, threading and manicure still use
-licensed stock photos (see `CREDITS.md`). To add or replace a photo:
+The parlour's own photos never show client faces; faces come from licensed stock
+photos (see `CREDITS.md`). Every photo is pre-cropped to the exact shape of the
+slot it fills, and the file name ends with that slot:
 
-1. Upload originals to the `img/` folder.
-2. Export a web-sized copy (about 900 to 1200 px on the long side, JPEG quality ~75)
-   into `assets/images/photos/`.
-3. Reference it in `scripts/build-pages.mjs` (and add its size and focal point to `PHOTOS`),
-   then rebuild.
+| Suffix      | Size      | Used for                            |
+| ----------- | --------- | ----------------------------------- |
+| `-slide`    | 1400×1050 | Home page slideshow                 |
+| `-square`   | 700×700   | Home service cards, gallery preview |
+| `-wide`     | 900×675   | Services page                       |
+| `-tall`     | 660×880   | Gallery page, large preview tile    |
+| `-portrait` | 800×1000  | Feature images beside text          |
+
+To add or replace a photo:
+
+1. Upload the original to the `img/` folder.
+2. Crop it to the slot size (JPEG quality ~80) and save it in
+   `assets/images/photos/` as `<name>-<slot>.jpg`.
+3. Reference it in `scripts/build-pages.mjs`, then rebuild.
 
 ## Local preview
 
