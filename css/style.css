@@ -2558,3 +2558,63 @@ main optgroup {
     gap: 0.5rem 1.25rem;
   }
 }
+
+/* Header brand: bolder maroon wordmark with a gold sub-line */
+.site-header .brand {
+  gap: 0.8rem;
+}
+
+.site-header .brand__mark {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px #f7ebe6, 0 0 0 3px var(--c-gold), 0 6px 14px -6px rgba(74, 12, 34, 0.6);
+}
+
+.site-header .brand__name {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 0.95;
+  background: linear-gradient(120deg, #a3204d 0%, #8a1538 45%, #4a0c22 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.site-header .brand__sub {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.35rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: #9a7339;
+}
+
+.site-header .brand__sub::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  background: var(--c-gold);
+  transform: rotate(45deg);
+}
+
+@media (max-width: 640px) {
+  .site-header .brand__mark {
+    width: 42px;
+    height: 42px;
+  }
+
+  .site-header .brand__name {
+    font-size: 1.7rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .site-header .brand__sub {
+    letter-spacing: 0.08em;
+    font-size: 0.62rem;
+  }
+}
