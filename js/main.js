@@ -390,6 +390,15 @@
     });
   }
 
+  /* Seasonal offers: removed automatically after their end date ------- */
+  function initOffers() {
+    var today = new Date();
+    document.querySelectorAll('[data-offer-until]').forEach(function (el) {
+      var until = new Date(el.getAttribute('data-offer-until') + 'T23:59:59+05:30');
+      if (today > until) el.remove();
+    });
+  }
+
   /* Footer year --------------------------------------------------------- */
   function initYear() {
     document.querySelectorAll('[data-year]').forEach(function (el) {
@@ -398,6 +407,7 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
+    initOffers();
     initHeader();
     initNav();
     initReveal();

@@ -18,6 +18,30 @@ const EMAIL = 'saisriparlour@gmail.com';
 const GOOGLE_RATING = 5.0;
 const RATING_MIN = 4.5;
 const showRating = GOOGLE_RATING > RATING_MIN;
+
+// Seasonal offer. Shown on the home and services pages and in the ticker;
+// hidden automatically (js/main.js) after OFFER.until.
+const OFFER = {
+  until: '2027-01-20',
+  ticker: 'Christmas, New Year &amp; Pongal offers now on',
+  title: 'Christmas, New Year &amp; Pongal offers are on',
+  text: 'Festive-season discounts on bridal and party makeup, facials, hair and grooming. Message us on WhatsApp for this season&rsquo;s offers and to reserve your date.',
+  wa: 'Hello Sai Sri Beauty Parlour, I would like to know about the Christmas, New Year and Pongal offers.',
+};
+const offerBand = () => `
+    <section class="offer" data-offer-until="${OFFER.until}" aria-labelledby="offer-title">
+      <div class="container">
+        <div class="offer__card" data-reveal>
+          <span class="offer__badge">Festive offers</span>
+          <div class="offer__body">
+            <h2 class="offer__title" id="offer-title">${OFFER.title}</h2>
+            <p>${OFFER.text}</p>
+          </div>
+          <a class="btn btn--gold" href="${wa(OFFER.wa)}" ${ext}>${icon('whatsapp')}Ask about offers</a>
+        </div>
+      </div>
+    </section>
+`;
 const MAPS_URL = 'https://maps.google.com/?q=Sai+Sri+Beauty+Parlour+36/1+PMS+Kollai+St+Ambur+635802';
 const ADDRESS_LINE = 'First Floor, 36/1, PMS Kollai St (above HDFC Bank ATM), Krishnapuram, Ambur';
 
@@ -68,6 +92,7 @@ const SPRITE = `<svg width="0" height="0" style="position:absolute" aria-hidden=
     <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 7l9 6 9-6"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
     <symbol id="i-prev" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></symbol>
     <symbol id="i-next" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
   </svg>`;
 
@@ -167,8 +192,8 @@ ${links}
 
   <div class="ticker" aria-hidden="true">
     <div class="ticker__track">
-      <ul class="ticker__list" role="list">${TICKER.map((t) => `<li>${t}</li>`).join('')}</ul>
-      <ul class="ticker__list" role="list">${TICKER.map((t) => `<li>${t}</li>`).join('')}</ul>
+      <ul class="ticker__list" role="list"><li class="ticker__offer" data-offer-until="${OFFER.until}">${OFFER.ticker}</li>${TICKER.map((t) => `<li>${t}</li>`).join('')}</ul>
+      <ul class="ticker__list" role="list"><li class="ticker__offer" data-offer-until="${OFFER.until}">${OFFER.ticker}</li>${TICKER.map((t) => `<li>${t}</li>`).join('')}</ul>
     </div>
   </div>
 `;
@@ -391,7 +416,7 @@ const home = page(
             <a class="btn btn--outline-light" href="services.html">View services</a>
           </div>
           <ul class="hero__meta" role="list">
-${showRating ? `            <li><strong>${GOOGLE_RATING.toFixed(1)}</strong> Google rating</li>
+${showRating ? `            <li><strong class="hero__rating">${GOOGLE_RATING.toFixed(1)}${icon('star', 'star')}</strong> Google rating</li>
 ` : ''}            <li><strong>7 days</strong> 9:30 AM – 8:30 PM</li>
             <li><strong>Bridal</strong> bookings open</li>
           </ul>
@@ -413,6 +438,7 @@ ${HERO_SLIDES.map((_, i) => `            <button class="slider__dot" type="butto
       </div>
     </section>
 
+${offerBand()}
     <section class="section" aria-labelledby="services-title">
       <div class="container">
         <div class="section-head">
@@ -540,6 +566,7 @@ ${SERVICES.map((s) => `          <li><a class="subnav__link" href="#${s.id}">${s
       </div>
     </nav>
 
+${offerBand()}
     <div class="container">
 ${SERVICES.map((s, i) => `      <section class="service-block" id="${s.id}" aria-labelledby="${s.id}-title">
         <div class="service-block__grid">
