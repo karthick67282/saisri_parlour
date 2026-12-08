@@ -390,12 +390,13 @@
     });
   }
 
-  /* Seasonal offers: removed automatically after their end date ------- */
+  /* Seasonal offers: only the one running today (India time) is shown -- */
   function initOffers() {
-    var today = new Date();
-    document.querySelectorAll('[data-offer-until]').forEach(function (el) {
-      var until = new Date(el.getAttribute('data-offer-until') + 'T23:59:59+05:30');
-      if (today > until) el.remove();
+    var now = Date.now();
+    document.querySelectorAll('[data-offer-from]').forEach(function (el) {
+      var from = Date.parse(el.getAttribute('data-offer-from') + 'T00:00:00+05:30');
+      var until = Date.parse(el.getAttribute('data-offer-until') + 'T23:59:59+05:30');
+      el.hidden = !(now >= from && now <= until);
     });
   }
 

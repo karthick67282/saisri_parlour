@@ -2812,3 +2812,8 @@ body {
   fill: var(--c-gold-light);
   stroke: none;
 }
+
+/* Hidden offers (and anything else marked hidden) never show */
+[hidden] {
+  display: none !important;
+}

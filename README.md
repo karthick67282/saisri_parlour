@@ -78,3 +78,10 @@ The home page shows the Google rating from `GOOGLE_RATING` at the top of
 `scripts/build-pages.mjs`. It is only displayed when it is above 4.5
 (`RATING_MIN`); otherwise the stat is left out. Update the number when the
 Google listing changes, then rebuild.
+
+## Seasonal offers
+
+`OFFERS` near the top of `scripts/build-pages.mjs` lists the offers in order, each
+with a `from` and `until` date (inclusive, India time). The browser shows only the
+offer running today, in the ticker and as a band on the home and services pages;
+when none is running, nothing is shown. Edit the dates or wording there and rebuild.

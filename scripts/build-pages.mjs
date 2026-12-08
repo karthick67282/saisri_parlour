@@ -19,29 +19,51 @@ const GOOGLE_RATING = 5.0;
 const RATING_MIN = 4.5;
 const showRating = GOOGLE_RATING > RATING_MIN;
 
-// Seasonal offer. Shown on the home and services pages and in the ticker;
-// hidden automatically (js/main.js) after OFFER.until.
-const OFFER = {
-  until: '2027-01-20',
-  ticker: 'Christmas, New Year &amp; Pongal offers now on',
-  title: 'Christmas, New Year &amp; Pongal offers are on',
-  text: 'Festive-season discounts on bridal and party makeup, facials, hair and grooming. Message us on WhatsApp for this season&rsquo;s offers and to reserve your date.',
-  wa: 'Hello Sai Sri Beauty Parlour, I would like to know about the Christmas, New Year and Pongal offers.',
-};
-const offerBand = () => `
-    <section class="offer" data-offer-until="${OFFER.until}" aria-labelledby="offer-title">
+// Seasonal offers, one after another. Each is shown from `from` to `until`
+// (inclusive, India time) on the home and services pages and at the front of
+// the ticker. Every offer is written into the HTML; js/main.js shows only the
+// one running today. The build also marks today's offer as visible, so the
+// page is right even without JavaScript on the day it is built.
+const OFFERS = [
+  {
+    id: 'christmas', from: '2026-12-01', until: '2026-12-25', badge: 'Christmas offer',
+    ticker: 'Christmas &amp; year-end offers now on',
+    title: 'Christmas &amp; year-end offers are on',
+    text: 'Year-end discounts on bridal and party makeup, facials, hair and grooming. Message us on WhatsApp for the offers and to reserve your date.',
+    wa: 'Hello Sai Sri Beauty Parlour, I would like to know about the Christmas and year-end offers.',
+  },
+  {
+    id: 'new-year', from: '2026-12-26', until: '2027-01-03', badge: 'New Year offer',
+    ticker: 'New Year offers now on',
+    title: 'New Year offers are on',
+    text: 'Start the year looking your best, with New Year discounts on makeup, facials, hair and grooming. Message us on WhatsApp for the offers.',
+    wa: 'Hello Sai Sri Beauty Parlour, I would like to know about the New Year offers.',
+  },
+  {
+    id: 'pongal', from: '2027-01-04', until: '2027-01-17', badge: 'Pongal offer',
+    ticker: 'Pongal offers now on',
+    title: 'Pongal offers are on',
+    text: 'Pongal festive discounts on makeup, facials, hair, saree draping and grooming. Message us on WhatsApp for the offers and to book before the festival.',
+    wa: 'Hello Sai Sri Beauty Parlour, I would like to know about the Pongal offers.',
+  },
+];
+const TODAY_IST = new Date(Date.now() + 5.5 * 3600 * 1000).toISOString().slice(0, 10);
+const offerAttrs = (o) =>
+  `data-offer-from="${o.from}" data-offer-until="${o.until}"${o.from <= TODAY_IST && TODAY_IST <= o.until ? '' : ' hidden'}`;
+const offerBand = () => OFFERS.map((o) => `
+    <section class="offer" ${offerAttrs(o)} aria-labelledby="offer-${o.id}">
       <div class="container">
-        <div class="offer__card" data-reveal>
-          <span class="offer__badge">Festive offers</span>
+        <div class="offer__card">
+          <span class="offer__badge">${o.badge}</span>
           <div class="offer__body">
-            <h2 class="offer__title" id="offer-title">${OFFER.title}</h2>
-            <p>${OFFER.text}</p>
+            <h2 class="offer__title" id="offer-${o.id}">${o.title}</h2>
+            <p>${o.text}</p>
           </div>
-          <a class="btn btn--gold" href="${wa(OFFER.wa)}" ${ext}>${icon('whatsapp')}Ask about offers</a>
+          <a class="btn btn--gold" href="${wa(o.wa)}" ${ext}>${icon('whatsapp')}Ask about offers</a>
         </div>
       </div>
-    </section>
-`;
+    </section>`).join('') + '\n';
+const offerTicker = () => OFFERS.map((o) => `<li class="ticker__offer" ${offerAttrs(o)}>${o.ticker}</li>`).join('');
 const MAPS_URL = 'https://maps.google.com/?q=Sai+Sri+Beauty+Parlour+36/1+PMS+Kollai+St+Ambur+635802';
 const ADDRESS_LINE = 'First Floor, 36/1, PMS Kollai St (above HDFC Bank ATM), Krishnapuram, Ambur';
 
@@ -192,8 +214,8 @@ ${links}
 
   <div class="ticker" aria-hidden="true">
     <div class="ticker__track">
-      <ul class="ticker__list" role="list"><li class="ticker__offer" data-offer-until="${OFFER.until}">${OFFER.ticker}</li>${TICKER.map((t) => `<li>${t}</li>`).join('')}</ul>
-      <ul class="ticker__list" role="list"><li class="ticker__offer" data-offer-until="${OFFER.until}">${OFFER.ticker}</li>${TICKER.map((t) => `<li>${t}</li>`).join('')}</ul>
+      <ul class="ticker__list" role="list">${offerTicker()}${TICKER.map((t) => `<li>${t}</li>`).join('')}</ul>
+      <ul class="ticker__list" role="list">${offerTicker()}${TICKER.map((t) => `<li>${t}</li>`).join('')}</ul>
     </div>
   </div>
 `;
