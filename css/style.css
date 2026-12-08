@@ -2459,3 +2459,16 @@ main optgroup {
     font-size: 1.1rem;
   }
 }
+
+/* Ticker as the top announcement bar on every page */
+.ticker {
+  position: relative;
+  z-index: 101;
+  border-top: 0;
+  background: #3a0818;
+}
+
+.ticker__list li {
+  padding-block: 0.5rem;
+  font-size: 1.1rem;
+}
