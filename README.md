@@ -85,3 +85,11 @@ Google listing changes, then rebuild.
 with a `from` and `until` date (inclusive, India time). The browser shows only the
 offer running today, in the ticker and as a band on the home and services pages;
 when none is running, nothing is shown. Edit the dates or wording there and rebuild.
+
+## Deploying (Netlify)
+
+`netlify.toml` configures the deploy: Netlify runs the page build, then
+`scripts/package-site.mjs` copies only the public site (HTML, `css/`, `js/`,
+`assets/`, `robots.txt`) into `dist/`, which is what gets published. The `img/`
+folder of original client photos is never deployed. Connect the GitHub repo in
+Netlify (branch `main`); every push to `main` redeploys automatically.
