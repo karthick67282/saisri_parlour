@@ -124,13 +124,6 @@ function header(active) {
 
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <div class="ticker" aria-hidden="true">
-    <div class="ticker__track">
-      <ul class="ticker__list" role="list">${TICKER.map((t) => `<li>${t}</li>`).join('')}</ul>
-      <ul class="ticker__list" role="list">${TICKER.map((t) => `<li>${t}</li>`).join('')}</ul>
-    </div>
-  </div>
-
   <div class="utility-bar">
     <div class="container utility-bar__inner">
       <span class="utility-bar__address">${ADDRESS_LINE}</span>
@@ -166,6 +159,13 @@ ${links}
       </button>
     </div>
   </header>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker__track">
+      <ul class="ticker__list" role="list">${TICKER.map((t) => `<li>${t}</li>`).join('')}</ul>
+      <ul class="ticker__list" role="list">${TICKER.map((t) => `<li>${t}</li>`).join('')}</ul>
+    </div>
+  </div>
 `;
 }
 

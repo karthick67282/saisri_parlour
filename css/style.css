@@ -2463,7 +2463,7 @@ main optgroup {
 /* Ticker as the top announcement bar on every page */
 .ticker {
   position: relative;
-  z-index: 101;
+  z-index: 1;
   border-top: 0;
   background: #3a0818;
 }
