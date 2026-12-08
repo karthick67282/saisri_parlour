@@ -13,6 +13,11 @@ const PHONE_DISPLAY = '+91 93454 73712';
 const PHONE_TEL = '+919345473712';
 const WA_NUMBER = '919345473712';
 const EMAIL = 'saisriparlour@gmail.com';
+// Google rating shown on the home page. Update it when the Google listing
+// changes; it is only displayed when above RATING_MIN.
+const GOOGLE_RATING = 5.0;
+const RATING_MIN = 4.5;
+const showRating = GOOGLE_RATING > RATING_MIN;
 const MAPS_URL = 'https://maps.google.com/?q=Sai+Sri+Beauty+Parlour+36/1+PMS+Kollai+St+Ambur+635802';
 const ADDRESS_LINE = 'First Floor, 36/1, PMS Kollai St (above HDFC Bank ATM), Krishnapuram, Ambur';
 
@@ -386,8 +391,8 @@ const home = page(
             <a class="btn btn--outline-light" href="services.html">View services</a>
           </div>
           <ul class="hero__meta" role="list">
-            <li><strong>5.0</strong> Google rating</li>
-            <li><strong>7 days</strong> 9:30 AM – 8:30 PM</li>
+${showRating ? `            <li><strong>${GOOGLE_RATING.toFixed(1)}</strong> Google rating</li>
+` : ''}            <li><strong>7 days</strong> 9:30 AM – 8:30 PM</li>
             <li><strong>Bridal</strong> bookings open</li>
           </ul>
         </div>

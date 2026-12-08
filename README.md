@@ -71,3 +71,10 @@ Open `index.html` in a browser, or serve the folder:
 ```bash
 npx serve .
 ```
+
+## Google rating
+
+The home page shows the Google rating from `GOOGLE_RATING` at the top of
+`scripts/build-pages.mjs`. It is only displayed when it is above 4.5
+(`RATING_MIN`); otherwise the stat is left out. Update the number when the
+Google listing changes, then rebuild.
