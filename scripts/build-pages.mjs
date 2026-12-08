@@ -290,8 +290,8 @@ const SERVICES = [
     ],
   },
   {
-    id: 'hair', nav: 'Hair', title: 'Hair', image: 'hair-soft-curls-wide.jpg',
-    alt: 'Long hair styled in soft curls at the parlour',
+    id: 'hair', nav: 'Hair', title: 'Hair', image: 'bridal-braid-jewellery-wide.jpg',
+    alt: 'Bridal braid with gold and pearl head jewellery, styled at the parlour',
     intro: 'Cuts, styling and care for every hair length and texture, from a simple trim to a full bridal jada.',
     cta: 'Enquire about hair',
     items: [
@@ -317,29 +317,44 @@ const HOME_CARDS = [
   ['makeup', 'Makeup', 'bridal-eye-makeup-square.jpg', 'Makeup artist applying eye makeup to a bride', 'Bridal, reception, engagement and party makeup with long-wear HD products, matched to your skin tone and outfit.'],
   ['facials', 'Facials &amp; Skin Care', 'facial-treatment-square.jpg', 'Woman receiving a facial treatment', 'Fruit, pearl, gold and brightening facials and quick clean-ups, chosen for your skin type.'],
   ['grooming', 'Grooming', 'eyebrow-threading-square.jpg', 'Eyebrow threading', 'Eyebrow and face threading, waxing, manicure and pedicure. Gentle, neat and hygienic.'],
-  ['hair', 'Hair &amp; Saree Draping', 'bridal-jada-flowers-square.jpg', 'Bridal jada decorated with jasmine and roses', 'Haircuts, hair spa, bridal jada with fresh jasmine and neat silk saree draping.'],
+  ['hair', 'Hair &amp; Saree Draping', 'bridal-jada-butterfly-square.jpg', 'Bridal braid with jasmine strands and jewelled butterfly pins', 'Haircuts, hair spa, bridal jada with fresh jasmine and neat silk saree draping.'],
 ];
 
 const HERO_SLIDES = [
   ['studio-stations-slide.jpg', 'Styling stations with lit mirrors at Sai Sri Beauty Parlour', 'Our studio · Krishnapuram, Ambur'],
+  ['bridal-braid-jewellery-slide.jpg', 'Bridal braid with gold and pearl head jewellery', 'Bridal hair &amp; jewellery setting'],
   ['bride-red-saree-slide.jpg', 'South Indian bride in a red silk saree with gold temple jewellery', 'Bridal makeup &amp; styling'],
+  ['bridal-jada-butterfly-slide.jpg', 'Braid with fresh jasmine strands and jewelled butterfly pins', 'Fresh jasmine jada'],
+  ['saree-box-folding-pastel-slide.jpg', 'Pastel silk saree pre-pleated and box-folded', 'Saree pre-pleating &amp; box folding'],
   ['studio-buddha-wall-slide.jpg', 'Green wall with a Buddha carving above the hair-wash station', 'Hair-wash &amp; spa corner'],
-  ['bridal-jada-flowers-slide.jpg', 'Bridal jada with jasmine and roses, styled at the parlour', 'Bridal jada with fresh flowers'],
-  ['saree-pre-pleat-silk-slide.jpg', 'Pre-pleated Kanjeevaram silk saree', 'Saree pre-pleating &amp; box folding'],
 ];
 
 const GALLERY = [
-  ['hair', 'Bridal hair', 'bridal-jada-flowers-tall.jpg', 'Bridal jada with roses', 'Bridal jada with jasmine, roses and gold hair jewellery.'],
-  ['hair', 'Bridal hair', 'bridal-jada-jasmine-tall.jpg', 'Bridal jada with jasmine', 'Long bridal braid wrapped with fresh flowers.'],
+  ['bridal', 'Bridal', 'bridal-braid-jewellery-tall.jpg', 'Braid with head jewellery', 'Sleek bridal braid finished with a gold and pearl head ornament.'],
+  ['bridal', 'Bridal', 'bridal-jada-butterfly-tall.jpg', 'Jasmine jada', 'Fresh jasmine strands with jewelled butterfly pins.'],
+  ['bridal', 'Bridal', 'bridal-jada-temple-tall.jpg', 'Temple jewellery jada', 'Rose and jasmine bun with a temple jewellery braid.'],
+  ['bridal', 'Bridal', 'bridal-jada-floral-arch-tall.jpg', 'Floral arch jada', 'Jasmine arch and rose petals with figurine pendants.'],
+  ['bridal', 'Bridal', 'bridal-jada-roses-tall.jpg', 'Jasmine and rose jada', 'Jasmine and red roses with gold hair brooches.'],
+  ['bridal', 'Bridal', 'bridal-jada-flowers-tall.jpg', 'Bridal jada with roses', 'Bridal jada with jasmine, roses and gold hair jewellery.'],
+  ['bridal', 'Bridal', 'bridal-jada-jasmine-tall.jpg', 'Bridal jada with jasmine', 'Long bridal braid wrapped with fresh flowers.'],
   ['hair', 'Hair', 'hair-soft-curls-tall.jpg', 'Soft curls', 'Loose curls for a party or reception.'],
   ['hair', 'Hair', 'hair-waves-styling-tall.jpg', 'Soft waves', 'Long hair styled into soft, glossy waves.'],
   ['hair', 'Hair', 'hair-straightening-tall.jpg', 'Straightening', 'Sleek, glossy straightened hair.'],
+  ['saree', 'Saree', 'saree-box-folding-pastel-tall.jpg', 'Pastel silk, box-folded', 'Pastel silk saree pre-pleated and box-folded.'],
   ['saree', 'Saree', 'saree-box-folding-tall.jpg', 'Box-folded saree', 'Silk saree pre-pleated and box-folded, ready to wear.'],
   ['saree', 'Saree', 'saree-pre-pleat-silk-tall.jpg', 'Pre-pleated Kanjeevaram', 'Neat, even pleats on a purple silk saree.'],
-  ['saree', 'Saree', 'saree-pre-pleat-soft-silk-tall.jpg', 'Pre-pleated soft silk', 'Lavender soft silk pleated and folded for travel.'],
   ['studio', 'Studio', 'studio-stations-tall.jpg', 'Styling stations', 'Lit mirrors and styling chairs on the first floor at PMS Kollai St, Krishnapuram.'],
   ['studio', 'Studio', 'studio-buddha-wall-tall.jpg', 'Hair-wash corner', 'Green wall and hair-wash station.'],
 ];
+
+const SIGNATURE = [
+  ['bridal-braid-jewellery-tall.jpg', 'Braid with head jewellery', 'Bridal braid with a gold and pearl head ornament'],
+  ['bridal-jada-butterfly-tall.jpg', 'Jasmine jada', 'Braid with fresh jasmine strands and butterfly pins'],
+  ['bridal-jada-temple-tall.jpg', 'Temple jewellery jada', 'Rose and jasmine bun with a temple jewellery braid'],
+  ['bridal-jada-floral-arch-tall.jpg', 'Floral arch jada', 'Jasmine arch jada with rose petals and figurine pendants'],
+];
+
+const TICKER = ['Bridal Makeup', 'Fresh Jasmine Jada', 'HD Party Makeup', 'Saree Pre-pleating', 'Facials &amp; Clean-up', 'Threading &amp; Waxing', 'Hair Spa', 'Manicure &amp; Pedicure'];
 
 /* ---------------------------------------------------------------- pages */
 
@@ -386,6 +401,13 @@ ${HERO_SLIDES.map((_, i) => `            <button class="slider__dot" type="butto
       </div>
     </section>
 
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        <ul class="ticker__list" role="list">${TICKER.map((t) => `<li>${t}</li>`).join('')}</ul>
+        <ul class="ticker__list" role="list">${TICKER.map((t) => `<li>${t}</li>`).join('')}</ul>
+      </div>
+    </div>
+
     <section class="section" aria-labelledby="services-title">
       <div class="container">
         <div class="section-head">
@@ -405,6 +427,30 @@ ${HOME_CARDS.map(([id, title, image, alt, text], i) => `          <article class
             <p class="service-card__text">${text}</p>
             <a class="link-more" href="services.html#${id}" aria-label="More about ${title.replace('&amp;', 'and')}">Learn more ${icon('arrow')}</a>
           </article>`).join('\n')}
+        </div>
+      </div>
+    </section>
+
+    <section class="section signature" aria-labelledby="signature-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__title" data-reveal>
+            <span class="label">Signature bridal work</span>
+            <h2 class="h2" id="signature-title">Jada, braids &amp; bridal hair, done in our parlour</h2>
+          </div>
+          <a class="link-more" href="gallery.html" data-reveal>View full gallery ${icon('arrow')}</a>
+        </div>
+        <ul class="signature__grid" role="list">
+${SIGNATURE.map(([file, title, alt], i) => `          <li class="signature__item"${reveal(i * 0.08)}>
+            <a class="signature__link" href="gallery.html">
+              <span class="media">${img(file, alt)}</span>
+              <span class="signature__title">${title}</span>
+            </a>
+          </li>`).join('\n')}
+        </ul>
+        <div class="signature__cta" data-reveal>
+          <p>Fresh jasmine, temple jewellery and pin-secure styling that lasts from the muhurtham to the reception.</p>
+          <a class="btn btn--gold" href="${wa('Hello Sai Sri Beauty Parlour, I would like to book bridal hair and jada.')}" ${ext}>${icon('whatsapp')}Book bridal hair</a>
         </div>
       </div>
     </section>
@@ -471,24 +517,6 @@ ${HOME_CARDS.map(([id, title, image, alt, text], i) => `          <article class
       </div>
     </section>
 
-    <section class="section" aria-labelledby="lookbook-title">
-      <div class="container">
-        <div class="section-head">
-          <div class="section-head__title" data-reveal>
-            <span class="label">Gallery</span>
-            <h2 class="h2" id="lookbook-title">From our parlour</h2>
-          </div>
-          <a class="link-more" href="gallery.html" data-reveal>View gallery ${icon('arrow')}</a>
-        </div>
-        <div class="lookbook-preview">
-          <div class="media"${reveal()}>${img('bridal-jada-jasmine-tall.jpg', 'Bridal jada wrapped with jasmine and roses, styled at the parlour')}</div>
-          <div class="media"${reveal(0.06)}>${img('bridal-jada-flowers-square.jpg', 'Bridal jada decorated with jasmine and roses')}</div>
-          <div class="media"${reveal(0.12)}>${img('saree-box-folding-square.jpg', 'Box-folded silk saree')}</div>
-          <div class="media"${reveal(0.18)}>${img('hair-soft-curls-square.jpg', 'Soft curls')}</div>
-          <div class="media"${reveal(0.24)}>${img('saree-pre-pleat-silk-square.jpg', 'Pre-pleated Kanjeevaram silk saree')}</div>
-        </div>
-      </div>
-    </section>
 `
 );
 
@@ -604,6 +632,7 @@ const gallery = page(
         <div class="section-head section-head--filters">
           <div class="filters" role="group" aria-label="Filter gallery" data-reveal>
             <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All</button>
+            <button class="filter-btn" type="button" data-filter="bridal" aria-pressed="false">Bridal</button>
             <button class="filter-btn" type="button" data-filter="hair" aria-pressed="false">Hair</button>
             <button class="filter-btn" type="button" data-filter="saree" aria-pressed="false">Saree</button>
             <button class="filter-btn" type="button" data-filter="studio" aria-pressed="false">Studio</button>
